@@ -5,10 +5,18 @@ import {
   TextInput,
   ScrollView,
   StyleSheet,
+  Button,
 } from "react-native";
 import { useState, useEffect } from "react";
 import { database } from "./firebase";
-import { addDoc, collection, onSnapshot } from "firebase/firestore";
+import {
+  addDoc,
+  collection,
+  onSnapshot,
+  doc,
+  updateDoc,
+  increment,
+} from "firebase/firestore";
 
 export default function Home({ navigation }) {
   const [text, setText] = useState("");
@@ -26,6 +34,12 @@ export default function Home({ navigation }) {
     if (!text.trim()) return;
     await addDoc(collection(database, "notebook"), { text });
     setText("");
+  }
+
+  async function likeNote(note) {
+    await updateDoc(doc(database, "notebook", note.id), {
+      likes: increment(1),
+    });
   }
 
   return (
@@ -61,6 +75,8 @@ export default function Home({ navigation }) {
                   ? note.text.slice(0, 25) + "..."
                   : note.text}
               </Text>
+              <Text>{note.likes ?? 0} likes</Text>
+              <Button title="Like" onPress={() => likeNote(note)} />
             </Pressable>
           ))}
         </ScrollView>

@@ -4,6 +4,7 @@ import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import Home from "./HomeScreen";
 import NoteScreen from "./NoteScreen";
+import MapScreen from "./MapScreen";
 import { useState } from "react";
 
 const Stack = createNativeStackNavigator();
@@ -15,6 +16,7 @@ export default function App() {
       <Stack.Navigator>
         <Stack.Screen name="Home" component={Home} />
         <Stack.Screen name="Note" component={NoteScreen} />
+        <Stack.Screen name="Map" component={MapScreen}/>
       </Stack.Navigator>
     </NavigationContainer>
   );
